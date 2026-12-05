@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 23rd Birthday, Guddan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="page2.css" />
+</head>
+<body>
+  <!-- Swirling Van Gogh Starry Night Sky -->
+  <canvas id="vangogh-canvas"></canvas>
+  <div class="canvas-vignette"></div>
+
+  <!-- Confetti & Balloons Layer -->
+  <canvas id="celebration-canvas"></canvas>
+  <div class="balloons-layer" id="balloons-layer"></div>
+
+  <!-- Top Back to Gallery Link -->
+  <nav class="top-nav">
+    <a href="index.html" class="back-link">
+      <span>&#8592; Back to Gallery</span>
+    </a>
+  </nav>
+
+  <!-- Main Birthday Stage -->
+  <main class="birthday-stage">
+    <div class="curator-pill">
+      <span class="sparkle">&#10022;</span>
+      <span>CHAPTER TWENTY-THREE</span>
+      <span class="sparkle">&#10022;</span>
+    </div>
+
+    <h1 class="main-heading" id="main-heading">Make a Wish &amp; Cut the Cake</h1>
+    <p class="sub-caption" id="sub-caption">Tap the cake or press the button below to celebrate.</p>
+
+    <!-- Centerpiece Scene: Skeleton Host + Decorated 23rd Cake -->
+    <div class="cake-arena">
+      <!-- Cheerful Skeleton Party Host -->
+      <div class="party-skeleton" aria-hidden="true">
+        <svg viewBox="0 0 150 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Party Hat -->
+          <polygon points="62,28 76,2 90,28" fill="#f27aa6" stroke="#f6c945" stroke-width="2"/>
+          <circle cx="76" cy="2" r="4" fill="#ffd166"/>
+          <!-- Skull -->
+          <circle cx="76" cy="48" r="19" fill="#f7f1e3" stroke="#1e1916" stroke-width="2.2"/>
+          <rect x="65" y="61" width="22" height="11" rx="3.5" fill="#f7f1e3" stroke="#1e1916" stroke-width="2"/>
+          <line x1="71" y1="64" x2="71" y2="70" stroke="#1e1916" stroke-width="1.5"/>
+          <line x1="76" y1="64" x2="76" y2="70" stroke="#1e1916" stroke-width="1.5"/>
+          <line x1="81" y1="64" x2="81" y2="70" stroke="#1e1916" stroke-width="1.5"/>
+          <circle cx="69" cy="46" r="4.2" fill="#131b2e"/>
+          <circle cx="83" cy="46" r="4.2" fill="#131b2e"/>
+          <circle cx="70" cy="45" r="1.4" fill="#ffd166"/>
+          <circle cx="84" cy="45" r="1.4" fill="#ffd166"/>
+          <path d="M76 50 L73.5 55 L78.5 55 Z" fill="#131b2e"/>
+          <!-- Spine & Ribs -->
+          <line x1="76" y1="72" x2="76" y2="140" stroke="#f7f1e3" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M55 86 Q76 93 97 86" stroke="#f7f1e3" stroke-width="3.8" stroke-linecap="round"/>
+          <path d="M53 98 Q76 105 99 98" stroke="#f7f1e3" stroke-width="3.8" stroke-linecap="round"/>
+          <path d="M56 110 Q76 117 96 110" stroke="#f7f1e3" stroke-width="3.8" stroke-linecap="round"/>
+          <!-- Pelvis -->
+          <path d="M58 140 C62 154, 90 154, 94 140 Z" fill="#f7f1e3" stroke="#1e1916" stroke-width="2"/>
+          <!-- Left Arm Holding Balloon String -->
+          <line x1="56" y1="86" x2="34" y2="66" stroke="#f7f1e3" stroke-width="4" stroke-linecap="round"/>
+          <line x1="34" y1="66" x2="26" y2="42" stroke="#f7f1e3" stroke-width="3.8" stroke-linecap="round"/>
+          <path d="M26 42 Q20 26 26 14" stroke="#f6c945" stroke-width="1.5" fill="none"/>
+          <ellipse cx="26" cy="8" rx="9" ry="11" fill="#ff9ec7" stroke="#ffd166" stroke-width="1.5"/>
+          <!-- Right Arm Cheering Toward Cake -->
+          <g class="cheer-arm">
+            <line x1="96" y1="86" x2="122" y2="74" stroke="#f7f1e3" stroke-width="4" stroke-linecap="round"/>
+            <line x1="122" y1="74" x2="136" y2="54" stroke="#f7f1e3" stroke-width="3.8" stroke-linecap="round"/>
+            <circle cx="137" cy="52" r="4" fill="#f7f1e3"/>
+          </g>
+          <!-- Legs -->
+          <line x1="66" y1="152" x2="62" y2="195" stroke="#f7f1e3" stroke-width="4" stroke-linecap="round"/>
+          <line x1="62" y1="195" x2="59" y2="232" stroke="#f7f1e3" stroke-width="3.8" stroke-linecap="round"/>
+          <path d="M50 234 L64 234" stroke="#f7f1e3" stroke-width="4" stroke-linecap="round"/>
+          <line x1="86" y1="152" x2="90" y2="195" stroke="#f7f1e3" stroke-width="4" stroke-linecap="round"/>
+          <line x1="90" y1="195" x2="93" y2="232" stroke="#f7f1e3" stroke-width="3.8" stroke-linecap="round"/>
+          <path d="M88 234 L102 234" stroke="#f7f1e3" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <!-- Interactive Decorated Cake -->
+      <div class="cake-wrapper" id="cake-wrapper" role="button" tabindex="0" aria-label="Cut the birthday cake">
+        <!-- Animated Slicing Knife -->
+        <div class="cake-knife" id="cake-knife">
+          <div class="knife-blade"></div>
+          <div class="knife-handle"></div>
+        </div>
+
+        <!-- Candles "2" & "3" -->
+        <div class="candles-row" id="candles-row">
+          <div class="number-candle">
+            <span class="flame"></span>
+            <span class="candle-digit">2</span>
+          </div>
+          <div class="number-candle">
+            <span class="flame"></span>
+            <span class="candle-digit">3</span>
+          </div>
+        </div>
+
+        <!-- Top Tier (Rose Velvet & Gold Drip) -->
+        <div class="cake-tier tier-top">
+          <div class="frosting-drip"></div>
+          <div class="berry-row">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+
+        <!-- Bottom Tier (Midnight Cobalt & Pink Rosettes) -->
+        <div class="cake-tier tier-bottom">
+          <div class="frosting-drip-bottom"></div>
+          <div class="gold-garland"></div>
+          <!-- Slice that separates when cut -->
+          <div class="cake-slice" id="cake-slice">
+            <div class="slice-layers"></div>
+          </div>
+        </div>
+
+        <!-- Gilded Cake Stand -->
+        <div class="cake-plate"></div>
+        <div class="cake-pedestal"></div>
+      </div>
+    </div>
+
+    <!-- Cut Cake Trigger Button -->
+    <div class="action-area" id="action-area">
+      <button type="button" class="cut-cake-btn" id="cut-cake-btn">
+        <span>Cut the Cake</span>
+        <span class="btn-icon">&#10024;</span>
+      </button>
+    </div>
+
+    <!-- Final Birthday Message Reveal Card -->
+    <section class="wish-card" id="wish-card" aria-live="polite">
+      <div class="wish-border">
+        <span class="wish-tag">&#10022; FOR YOU ON YOUR 23RD &#10022;</span>
+        <h2 class="wish-title">Happy Birthday Guddan</h2>
+        <div class="wish-divider"></div>
+        <p class="wish-text">Wish you all the best for your future.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="page2.js"></script>
+</body>
+</html>

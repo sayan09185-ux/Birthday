@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>23 • Starry Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Live Van Gogh Swirling Sky Background -->
+  <canvas id="vangogh-canvas"></canvas>
+  <div class="canvas-vignette"></div>
+
+  <!-- Header with Animated Skeleton Curator -->
+  <header class="hero">
+    <div class="curator-badge">
+      <!-- Mini Waving Skeleton SVG -->
+      <svg class="mini-skeleton" viewBox="0 0 80 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Skull -->
+        <circle cx="40" cy="22" r="12" fill="#f5efe0" stroke="#2c221e" stroke-width="2"/>
+        <rect x="34" y="30" width="12" height="7" rx="2" fill="#f5efe0" stroke="#2c221e" stroke-width="1.8"/>
+        <circle cx="35.5" cy="21" r="2.6" fill="#182238"/>
+        <circle cx="44.5" cy="21" r="2.6" fill="#182238"/>
+        <path d="M40 24 L38.5 27.5 L41.5 27.5 Z" fill="#182238"/>
+        <!-- Spine & Ribs -->
+        <line x1="40" y1="37" x2="40" y2="66" stroke="#f5efe0" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M30 44 Q40 48 50 44" stroke="#f5efe0" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M29 51 Q40 55 51 51" stroke="#f5efe0" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M31 58 Q40 62 49 58" stroke="#f5efe0" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- Pelvis -->
+        <path d="M32 66 Q40 72 48 66" stroke="#f5efe0" stroke-width="3.2" stroke-linecap="round"/>
+        <!-- Waving Right Arm -->
+        <g class="skeleton-wave-arm">
+          <line x1="50" y1="43" x2="64" y2="30" stroke="#f5efe0" stroke-width="2.8" stroke-linecap="round"/>
+          <line x1="64" y1="30" x2="70" y2="16" stroke="#f5efe0" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="70" cy="14" r="3" fill="#f5efe0"/>
+        </g>
+        <!-- Left Arm -->
+        <line x1="30" y1="43" x2="20" y2="57" stroke="#f5efe0" stroke-width="2.8" stroke-linecap="round"/>
+      </svg>
+      <span>EXHIBITION NO. 23</span>
+    </div>
+
+    <h1>Twenty-Three Starry Frames</h1>
+    <p class="subtitle">
+      Tap each painted canvas to unveil a memory, then tap again to let the gallery skeleton present it.
+    </p>
+
+    <div class="gallery-meter">
+      <span class="meter-text">UNVEILED</span>
+      <div class="meter-bar">
+        <div class="meter-progress" id="meter-progress"></div>
+      </div>
+      <span class="meter-num" id="meter-num">0 / 23</span>
+    </div>
+  </header>
+
+  <!-- 23 Van Gogh Gilded Flashcards -->
+  <main class="gallery-container">
+    <div class="cards-grid" id="cards-grid"></div>
+  </main>
+
+  <!-- Bottom Click Me Button -->
+  <footer class="gallery-footer">
+    <a href="page2.html" class="click-me-btn">
+      <span>Click Me</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+        <polyline points="12 5 19 12 12 19"></polyline>
+      </svg>
+    </a>
+  </footer>
+
+  <!-- Animated Skeleton Presentation Modal -->
+  <div class="skeleton-stage" id="skeleton-stage" aria-hidden="true">
+    <div class="stage-backdrop" id="stage-backdrop"></div>
+
+    <button class="stage-close" id="stage-close" aria-label="Close">&times;</button>
+    <button class="stage-nav stage-prev" id="stage-prev" aria-label="Previous">&#8249;</button>
+    <button class="stage-nav stage-next" id="stage-next" aria-label="Next">&#8250;</button>
+
+    <div class="presenter-scene">
+      <!-- Full Animated Skeleton Presenter Holding the Frame -->
+      <div class="skeleton-presenter">
+        <svg class="presenter-svg" viewBox="0 0 180 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Skull with Beret / Rose Rosebud -->
+          <g class="presenter-head">
+            <circle cx="82" cy="46" r="22" fill="#f7f1e3" stroke="#1e1916" stroke-width="2.5"/>
+            <rect x="70" y="61" width="24" height="13" rx="4" fill="#f7f1e3" stroke="#1e1916" stroke-width="2.2"/>
+            <!-- Teeth lines -->
+            <line x1="76" y1="65" x2="76" y2="72" stroke="#1e1916" stroke-width="1.6"/>
+            <line x1="82" y1="65" x2="82" y2="72" stroke="#1e1916" stroke-width="1.6"/>
+            <line x1="88" y1="65" x2="88" y2="72" stroke="#1e1916" stroke-width="1.6"/>
+            <!-- Eye sockets with warm golden-pink sparkle -->
+            <circle cx="74" cy="44" r="5" fill="#131b2e"/>
+            <circle cx="90" cy="44" r="5" fill="#131b2e"/>
+            <circle cx="75" cy="43" r="1.6" fill="#ffd166"/>
+            <circle cx="91" cy="43" r="1.6" fill="#ffd166"/>
+            <!-- Nasal cavity -->
+            <path d="M82 49 L79 56 L85 56 Z" fill="#131b2e"/>
+            <!-- Painter Beret in Dusty Rose -->
+            <path d="M56 32 C62 14, 106 12, 112 28 C100 32, 68 34, 56 32 Z" fill="#e06c96" stroke="#1e1916" stroke-width="2"/>
+          </g>
+
+          <!-- Spine -->
+          <line x1="82" y1="74" x2="82" y2="152" stroke="#f7f1e3" stroke-width="5" stroke-linecap="round"/>
+
+          <!-- Ribcage -->
+          <g class="presenter-ribs">
+            <path d="M58 88 Q82 96 106 88" stroke="#f7f1e3" stroke-width="4.2" stroke-linecap="round"/>
+            <path d="M55 102 Q82 110 109 102" stroke="#f7f1e3" stroke-width="4.2" stroke-linecap="round"/>
+            <path d="M58 116 Q82 124 106 116" stroke="#f7f1e3" stroke-width="4.2" stroke-linecap="round"/>
+            <path d="M63 130 Q82 136 101 130" stroke="#f7f1e3" stroke-width="3.8" stroke-linecap="round"/>
+          </g>
+
+          <!-- Pelvis -->
+          <path d="M62 152 C66 168, 98 168, 102 152 Z" fill="#f7f1e3" stroke="#1e1916" stroke-width="2.2"/>
+
+          <!-- Left Arm (Reaching out to hold the painting frame) -->
+          <g class="arm-hold-frame">
+            <line x1="104" y1="88" x2="142" y2="104" stroke="#f7f1e3" stroke-width="4.5" stroke-linecap="round"/>
+            <line x1="142" y1="104" x2="168" y2="86" stroke="#f7f1e3" stroke-width="4" stroke-linecap="round"/>
+            <!-- Bony fingers gripping frame -->
+            <circle cx="170" cy="84" r="5" fill="#f7f1e3" stroke="#1e1916" stroke-width="1.5"/>
+          </g>
+
+          <!-- Right Arm (Gesturing proudly toward the art) -->
+          <g class="arm-gesture">
+            <line x1="60" y1="88" x2="32" y2="112" stroke="#f7f1e3" stroke-width="4.5" stroke-linecap="round"/>
+            <line x1="32" y1="112" x2="18" y2="82" stroke="#f7f1e3" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="17" cy="79" r="4.5" fill="#f7f1e3" stroke="#1e1916" stroke-width="1.5"/>
+          </g>
+
+          <!-- Legs -->
+          <line x1="70" y1="164" x2="64" y2="216" stroke="#f7f1e3" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="64" y1="216" x2="60" y2="264" stroke="#f7f1e3" stroke-width="4" stroke-linecap="round"/>
+          <path d="M50 266 L66 266" stroke="#f7f1e3" stroke-width="4.5" stroke-linecap="round"/>
+
+          <line x1="94" y1="164" x2="100" y2="216" stroke="#f7f1e3" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="100" y1="216" x2="104" y2="264" stroke="#f7f1e3" stroke-width="4" stroke-linecap="round"/>
+          <path d="M98 266 L114 266" stroke="#f7f1e3" stroke-width="4.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <!-- Gilded Masterpiece Frame Held by the Skeleton -->
+      <div class="masterpiece-display">
+        <div class="gilded-frame">
+          <div class="canvas-window">
+            <img id="modal-img" src="" alt="Framed memory" />
+          </div>
+        </div>
+
+        <div class="museum-plaque">
+          <span class="plaque-num" id="modal-num">#01</span>
+          <p class="plaque-note" id="modal-message"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

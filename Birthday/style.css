@@ -1,0 +1,588 @@
+:root {
+  --night-deep: #0b132b;
+  --cobalt-mid: #1c2e5a;
+  --star-gold: #f6c945;
+  --ochre-warm: #e09f3e;
+  --rose-nebula: #f27aa6;
+  --bone-ivory: #f7f1e3;
+  --text-cream: #fdf8ec;
+  --text-muted: rgba(253, 248, 236, 0.72);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: var(--night-deep);
+  color: var(--text-cream);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Live Swirling Van Gogh Canvas */
+#vangogh-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+}
+
+.canvas-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 35%, transparent 35%, rgba(7, 11, 26, 0.68) 100%);
+}
+
+/* Hero Section */
+.hero {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 56px 20px 42px;
+}
+
+.curator-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 18px 6px 10px;
+  border-radius: 999px;
+  background: rgba(16, 26, 56, 0.72);
+  backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(246, 201, 69, 0.45);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  margin-bottom: 18px;
+}
+
+.curator-badge span {
+  font-family: 'Cinzel', serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 2.2px;
+  color: var(--star-gold);
+}
+
+.mini-skeleton {
+  width: 30px;
+  height: 34px;
+}
+
+.skeleton-wave-arm {
+  transform-origin: 50px 43px;
+  animation: boneWave 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes boneWave {
+  0% { transform: rotate(-10deg); }
+  100% { transform: rotate(16deg); }
+}
+
+.hero h1 {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(2.3rem, 5.5vw, 3.8rem);
+  font-weight: 700;
+  line-height: 1.12;
+  background: linear-gradient(135deg, #fff8e7 15%, #ffd166 55%, #ff9ec7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 4px 24px rgba(246, 201, 69, 0.18);
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  font-size: 0.98rem;
+  color: var(--text-muted);
+  max-width: 480px;
+  margin: 0 auto 28px;
+  line-height: 1.6;
+}
+
+/* Progress Bar */
+.gallery-meter {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: rgba(14, 23, 50, 0.72);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(246, 201, 69, 0.32);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+}
+
+.meter-text,
+.meter-num {
+  font-family: 'Cinzel', serif;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--text-muted);
+}
+
+.meter-num {
+  color: var(--star-gold);
+}
+
+.meter-bar {
+  width: 120px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.meter-progress {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--star-gold), var(--rose-nebula));
+  box-shadow: 0 0 10px var(--star-gold);
+  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Cards Grid */
+.gallery-container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 10px 24px 60px;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+  gap: 28px;
+}
+
+.card-slot {
+  perspective: 1200px;
+  opacity: 0;
+  transform: translateY(26px);
+  animation: canvasRise 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes canvasRise {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.flashcard {
+  position: relative;
+  height: 325px;
+  width: 100%;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.flashcard:not(.flipped):hover {
+  transform: translateY(-7px) scale(1.02);
+}
+
+.flashcard.flipped {
+  transform: rotateY(180deg);
+}
+
+.flashcard.flipped:hover {
+  transform: rotateY(180deg) translateY(-7px);
+}
+
+/* Gilded Van Gogh Impasto Frame */
+.card-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  border: 2px solid rgba(246, 201, 69, 0.45);
+  box-shadow:
+    0 16px 36px rgba(0, 0, 0, 0.55),
+    inset 0 0 22px rgba(246, 201, 69, 0.14);
+}
+
+/* Front Face: Van Gogh Swirl Oil-Painted Card */
+.card-front {
+  background:
+    radial-gradient(circle at 28% 26%, rgba(246, 201, 69, 0.34) 0%, transparent 38%),
+    radial-gradient(circle at 75% 74%, rgba(242, 122, 166, 0.28) 0%, transparent 45%),
+    repeating-radial-gradient(
+      circle at 30% 30%,
+      rgba(58, 108, 189, 0.35) 0px,
+      rgba(28, 46, 90, 0.55) 10px,
+      rgba(15, 27, 61, 0.85) 20px
+    ),
+    #132247;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Inner Gilded Museum Matting */
+.card-front::before {
+  content: "";
+  position: absolute;
+  inset: 11px;
+  border-radius: 10px;
+  border: 1px solid rgba(246, 201, 69, 0.38);
+  pointer-events: none;
+}
+
+.flashcard:hover .card-front {
+  border-color: var(--star-gold);
+  box-shadow: 0 20px 44px rgba(246, 201, 69, 0.25);
+}
+
+.card-num {
+  font-family: 'Cinzel', serif;
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: #fff6d6;
+  text-shadow: 0 2px 14px rgba(246, 201, 69, 0.65);
+  transition: transform 0.35s ease;
+}
+
+.flashcard:hover .card-num {
+  transform: scale(1.1);
+}
+
+/* Back Face: Revealed Painting */
+.card-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(145deg, #241b15 0%, #141b33 100%);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+.photo-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1.5px solid rgba(246, 201, 69, 0.45);
+  background: #182342;
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flashcard.flipped:hover .photo-frame img {
+  transform: scale(1.06);
+}
+
+.frame-tag {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #fff6d6;
+  background: rgba(11, 19, 43, 0.76);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(246, 201, 69, 0.45);
+}
+
+.skeleton-hint {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #ffd6e6;
+  background: rgba(242, 122, 166, 0.28);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(242, 122, 166, 0.45);
+}
+
+/* Paint Stroke Particle Burst on Flip */
+.paint-fleck {
+  position: fixed;
+  width: 10px;
+  height: 5px;
+  border-radius: 4px;
+  pointer-events: none;
+  z-index: 999;
+  animation: paintSplash 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes paintSplash {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(var(--rot)) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) rotate(calc(var(--rot) + 90deg)) scale(0.2);
+  }
+}
+
+/* Bottom Click Me CTA */
+.gallery-footer {
+  text-align: center;
+  padding: 28px 20px 88px;
+}
+
+.click-me-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 40px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-family: 'Cinzel', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  color: #12182b;
+  background: linear-gradient(135deg, #ffd166 0%, #f6c945 50%, #ff9ec7 100%);
+  border: 1.5px solid #fff5d6;
+  box-shadow: 0 12px 34px rgba(246, 201, 69, 0.35);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.click-me-btn:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 18px 44px rgba(246, 201, 69, 0.55);
+}
+
+.click-me-btn svg {
+  transition: transform 0.3s ease;
+}
+
+.click-me-btn:hover svg {
+  transform: translateX(5px);
+}
+
+/* =========================================================
+   ANIMATED SKELETON PRESENTATION MODAL
+   ========================================================= */
+.skeleton-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.skeleton-stage.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.stage-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 10, 24, 0.85);
+  backdrop-filter: blur(12px);
+}
+
+.stage-close {
+  position: fixed;
+  top: 24px;
+  right: 26px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(246, 201, 69, 0.45);
+  background: rgba(16, 26, 56, 0.8);
+  color: var(--text-cream);
+  font-size: 1.4rem;
+  cursor: pointer;
+  z-index: 120;
+  transition: background 0.2s ease;
+}
+
+.stage-close:hover {
+  background: var(--rose-nebula);
+}
+
+.stage-nav {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(246, 201, 69, 0.45);
+  background: rgba(16, 26, 56, 0.8);
+  color: var(--text-cream);
+  font-size: 1.6rem;
+  cursor: pointer;
+  z-index: 120;
+  transition: background 0.2s ease;
+}
+
+.stage-nav:hover {
+  background: var(--star-gold);
+  color: #12182b;
+}
+
+.stage-prev { left: 20px; }
+.stage-next { right: 20px; }
+
+.presenter-scene {
+  position: relative;
+  z-index: 110;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  max-width: 720px;
+  width: 100%;
+}
+
+/* Animated Skeleton Presenter */
+.skeleton-presenter {
+  width: 170px;
+  flex-shrink: 0;
+  transform: translateX(-90px) rotate(-6deg);
+  opacity: 0;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+}
+
+.skeleton-stage.open .skeleton-presenter {
+  transform: translateX(0) rotate(0deg);
+  opacity: 1;
+}
+
+.presenter-svg {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.6));
+  animation: skeletonIdle 2.8s ease-in-out infinite alternate;
+}
+
+@keyframes skeletonIdle {
+  0% { transform: translateY(0px); }
+  100% { transform: translateY(-7px); }
+}
+
+.presenter-head {
+  transform-origin: 82px 68px;
+  animation: skullNod 3.2s ease-in-out infinite alternate;
+}
+
+@keyframes skullNod {
+  0% { transform: rotate(-4deg); }
+  100% { transform: rotate(5deg); }
+}
+
+.arm-gesture {
+  transform-origin: 60px 88px;
+  animation: armPresent 2s ease-in-out infinite alternate;
+}
+
+@keyframes armPresent {
+  0% { transform: rotate(-6deg); }
+  100% { transform: rotate(10deg); }
+}
+
+/* Gilded Masterpiece Held by Skeleton */
+.masterpiece-display {
+  width: 100%;
+  max-width: 400px;
+  transform: translateY(24px) scale(0.94);
+  opacity: 0;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.12s, opacity 0.45s ease 0.12s;
+}
+
+.skeleton-stage.open .masterpiece-display {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+.gilded-frame {
+  padding: 14px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #d4a338 0%, #f6c945 35%, #9e731e 70%, #f6c945 100%);
+  box-shadow:
+    0 25px 65px rgba(0, 0, 0, 0.75),
+    inset 0 0 12px rgba(255, 250, 224, 0.7);
+}
+
+.canvas-window {
+  width: 100%;
+  height: 360px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #141b33;
+  border: 2px solid #3b2a10;
+}
+
+.canvas-window img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Museum Plaque with Your Message */
+.museum-plaque {
+  margin-top: 14px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: rgba(16, 26, 56, 0.88);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(246, 201, 69, 0.45);
+  text-align: center;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+.plaque-num {
+  font-family: 'Cinzel', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--star-gold);
+  letter-spacing: 2px;
+}
+
+.plaque-note {
+  margin-top: 8px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  font-style: italic;
+  line-height: 1.55;
+  color: var(--text-cream);
+}
+
+.plaque-note:empty {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .presenter-scene {
+    flex-direction: column-reverse;
+  }
+  .skeleton-presenter {
+    width: 115px;
+  }
+  .canvas-window {
+    height: 300px;
+  }
+}
